@@ -1,0 +1,15 @@
+@model ArtemisBanking.Core.Application.ViewModels.Client.Transfers.NewBeneficiaryViewModel
+@{ ViewData["Title"] = "Nuevo Beneficiario"; }
+<h3>Agregar beneficiario</h3>
+<div class="text-danger" asp-validation-summary="All"></div>
+<form asp-action="NewBeneficiary" method="post" class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="AccountNumberDestino" class="form-label"></label>
+        <input asp-for="AccountNumberDestino" class="form-control" />
+        <span asp-validation-for="AccountNumberDestino" class="text-danger"></span>
+    </div>
+    <div class="col-12">
+        <button type="submit" class="btn btn-primary">Agregar</button>
+        <a asp-action="Beneficiaries" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>

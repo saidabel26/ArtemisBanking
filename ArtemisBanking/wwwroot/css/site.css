@@ -1,0 +1,37 @@
+body { overflow-wrap: break-word; }
+.table { vertical-align: middle; }
+.table :is(th,td) { min-width: 5rem; overflow-wrap: normal; }
+.table .btn { margin: .125rem; white-space: nowrap; }
+.btn-outline-warning { color: #795100; border-color: #987016; }
+.btn-outline-warning:hover { color: #212529; }
+.table-responsive { margin-bottom: 1rem; }
+.pagination { flex-wrap: wrap; }
+.pagination .page-link { min-width: 2.5rem; }
+.navbar-nav { gap: .2rem; }
+@media(max-width: 1199.98px) {
+    .table.stacked, .stacked tbody { display: block; }
+    .stacked thead { position: absolute; clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden; }
+    .stacked tbody tr { display: block; border-block-start: 2px solid #bec7d1; padding: .6rem 0; }
+    .stacked.table tbody tr td { display: grid; grid-template-columns: 36% minmax(0,1fr); gap: .6rem;
+        overflow-wrap: anywhere; white-space: normal; text-align: start !important; border: 0; padding: .32rem .5rem; box-shadow: none; }
+    .stacked tbody td::before { content: attr(data-label); font-weight: 600; color: #394758; }
+    .stacked.table tbody tr td[data-label=""] { display: flex; flex-wrap: wrap; }
+    .stacked td[data-label=""]::before { display: none; }
+}
+main { padding-bottom: 3rem; }
+.navbar-nav { align-items: center; }
+.navbar .nav-link { color: #e0e4ec; }
+.form-control, .form-select { min-width: 0; }
+.field-validation-error, .validation-summary-errors { color: #a9162b; }
+@media (max-width: 1199.98px) { .navbar-nav { align-items: start; } }
+@media (max-width: 767px) {
+    main table:not(.stacked):not(.table-responsive table) { display: block; max-width:100%; overflow-x: auto; white-space: nowrap; }
+    main .row > * { min-width: 0; }
+    main form.row > .col-auto { flex: 1 1 9rem; }
+    main form.row > .col-auto .btn { width: 100%; }
+}
+.navbar .nav-link:focus-visible { outline: 3px solid #a8d4ff; outline-offset: 1px; }
+@media (max-width: 767px) {
+    form[method="get"].row > .col-auto:has(.btn) { flex-basis: 100%; }
+    .table.stacked .badge { justify-self: start; align-self: center; }
+}

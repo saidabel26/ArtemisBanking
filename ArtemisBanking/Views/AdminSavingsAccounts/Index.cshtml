@@ -1,0 +1,86 @@
+@inject ArtemisBanking.Core.Application.Interfaces.IIdentityService IdentityDirectory
+@using ArtemisBanking.Core.Application.Dtos
+@using ArtemisBanking.Core.Application.Dtos.Common
+@model PagedResultDto<SavingsAccountDto>
+@{ ViewData["Title"] = "Gestión de cuentas de ahorro"; var estado = ViewBag.Estado as string; var cedula = ViewBag.Cedula as string; var tipo = ViewBag.Tipo as string; int page = ViewBag.Page ?? 1; int size = ViewBag.Size ?? (Model?.Size ?? 20); }
+<h3>Gestión de cuentas de ahorro</h3>
+<form method="get" class="row g-2 align-items-end mb-3">
+    <div class="col-auto">
+        <label class="form-label">Estado</label>
+        <select class="form-select" name="estado">
+            @if (string.IsNullOrEmpty(estado)) { <option value="" selected>Todas</option> } else { <option value="">Todas</option> }
+            @if (estado == "Activa") { <option value="Activa" selected>Activa</option> } else { <option value="Activa">Activa</option> }
+            @if (estado == "Cancelada") { <option value="Cancelada" selected>Cancelada</option> } else { <option value="Cancelada">Cancelada</option> }
+        </select>
+    </div>
+    <div class="col-auto">
+        <label class="form-label">Tipo</label>
+        <select class="form-select" name="tipo">
+            @if (string.IsNullOrEmpty(tipo)) { <option value="" selected>Todos</option> } else { <option value="">Todos</option> }
+            @if (tipo == "Principal") { <option value="Principal" selected>Principal</option> } else { <option value="Principal">Principal</option> }
+            @if (tipo == "Secundaria") { <option value="Secundaria" selected>Secundaria</option> } else { <option value="Secundaria">Secundaria</option> }
+        </select>
+    </div>
+    <div class="col-auto">
+        <label class="form-label">Cédula</label>
+        <input class="form-control" name="cedula" value="@cedula" />
+    </div>
+    <div class="col-auto">
+        <label class="form-label">Tamaño</label>
+        <input class="form-control" name="size" type="number" min="5" max="100" value="@size" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Filtrar</button>
+    </div>
+    <div class="col-auto ms-auto">
+        <a class="btn btn-success" asp-action="Assign">Asignar cuenta secundaria</a>
+    </div>
+</form>
+@if (Model is null || !Model.Items.Any())
+{ <div class="alert alert-info">No hay cuentas.</div> }
+else
+{
+    var names = await IdentityDirectory.GetNamesAsync(Model.Items.Select(x => x.UserId));
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Número</th>
+                    <th>Cliente</th>
+                    <th>Balance</th>
+                    <th>Tipo</th>
+                    <th>Estado</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var a in Model.Items)
+            {
+                <tr>
+                    <td>@a.Number</td>
+                    <td>@names.GetValueOrDefault(a.UserId, "Cliente sin identificar")</td>
+                    <td>RD$ @a.Balance.ToString("N2")</td>
+                    <td>@a.AccountType</td>
+                    <td>@a.Status</td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-number="@a.Number">Ver detalles</a>
+                        @if (a.AccountType == "Secundaria" && a.Status == "Activa")
+                        {
+                            <a class="btn btn-sm btn-outline-danger" asp-action="Cancel" asp-route-number="@a.Number">Cancelar</a>
+                        }
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    <nav>
+        <ul class="pagination">
+            @{ var totalPages = Math.Max(1, (int)Math.Ceiling((double)Model.Total / Model.Size)); }
+            @for (var p = 1; p <= totalPages; p++)
+            {
+                <li class="page-item @(p==page?"active":null)"><a class="page-link" asp-action="Index" asp-route-page="@p" asp-route-size="@Model.Size" asp-route-cedula="@cedula" asp-route-estado="@estado" asp-route-tipo="@tipo">@p</a></li>
+            }
+        </ul>
+    </nav>
+}

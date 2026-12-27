@@ -1,0 +1,17 @@
+@model ArtemisBanking.Core.Application.ViewModels.Teller.WithdrawViewModel
+@{ ViewData["Title"] = "Retiro"; }
+<h3>Retiro de cuenta</h3>
+<form asp-action="Withdraw" method="post" class="row g-3">
+    <div class="col-md-4">
+        <label class="form-label">Cuenta</label>
+        <input class="form-control" asp-for="Account" />
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Monto</label>
+        <input class="form-control" asp-for="Amount" />
+    </div>
+    <div class="col-12">
+        <button class="btn btn-primary" type="submit">Aplicar</button>
+        <a class="btn btn-secondary" asp-action="Index">Volver</a>
+    </div>
+</form>

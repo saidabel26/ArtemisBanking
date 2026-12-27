@@ -1,0 +1,78 @@
+@inject ArtemisBanking.Core.Application.Interfaces.IIdentityService IdentityDirectory
+@using ArtemisBanking.Core.Application.Dtos
+@using ArtemisBanking.Core.Application.Dtos.Common
+@model PagedResultDto<CreditCardListItemDto>
+@{ ViewData["Title"] = "Gestión de tarjetas"; var estado = ViewBag.Estado as string; var cedula = ViewBag.Cedula as string; int page = ViewBag.Page ?? 1; }
+<h3>Gestión de tarjetas</h3>
+<form method="get" class="row g-2 align-items-end mb-3">
+    <div class="col-auto">
+        <label class="form-label">Estado</label>
+        <select class="form-select" name="estado">
+            @if (string.IsNullOrEmpty(estado)) { <option value="" selected>Todas</option> } else { <option value="">Todas</option> }
+            @if (estado == "Activa") { <option value="Activa" selected>Activa</option> } else { <option value="Activa">Activa</option> }
+            @if (estado == "Cancelada") { <option value="Cancelada" selected>Cancelada</option> } else { <option value="Cancelada">Cancelada</option> }
+        </select>
+    </div>
+    <div class="col-auto">
+        <label class="form-label">Cédula</label>
+        <input class="form-control" name="cedula" value="@cedula" />
+    </div>
+    <div class="col-auto">
+        <label class="form-label">Tamaño</label>
+        <input class="form-control" name="size" type="number" min="5" max="100" value="@Model.Size" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Filtrar</button>
+    </div>
+    <div class="col-auto ms-auto">
+        <a class="btn btn-success" asp-action="Assign">Asignar tarjeta de crédito</a>
+    </div>
+</form>
+@if (Model is null || !Model.Items.Any())
+{ <div class="alert alert-info">No hay tarjetas.</div> }
+else
+{
+    var names = await IdentityDirectory.GetNamesAsync(Model.Items.Select(x => x.Cliente));
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Número</th>
+                    <th>Cliente</th>
+                    <th>Límite</th>
+                    <th>Expira</th>
+                    <th>Adeudado</th>
+                    <th>Estado</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var c in Model.Items)
+            {
+                <tr>
+                    <td>@c.Numero</td>
+                    <td>@names.GetValueOrDefault(c.Cliente, "Cliente sin identificar")</td>
+                    <td>RD$ @c.Limite.ToString("N2")</td>
+                    <td>@c.FechaExpiracion</td>
+                    <td>RD$ @c.MontoAdeudado.ToString("N2")</td>
+                    <td>@c.Estado</td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-number="@c.Numero">Ver detalles</a>
+                        <a class="btn btn-sm btn-outline-warning" asp-action="EditLimit" asp-route-number="@c.Numero">Editar límite</a>
+                        <a class="btn btn-sm btn-outline-danger" asp-action="Cancel" asp-route-number="@c.Numero">Cancelar</a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    <nav>
+        <ul class="pagination">
+            @{ var totalPages = Math.Max(1, (int)Math.Ceiling((double)Model.Total / Model.Size)); }
+            @for (var p = 1; p <= totalPages; p++)
+            {
+                <li class="page-item @(p==page?"active":null)"><a class="page-link" asp-action="Index" asp-route-page="@p" asp-route-size="@Model.Size" asp-route-cedula="@cedula" asp-route-estado="@estado">@p</a></li>
+            }
+        </ul>
+    </nav>
+}

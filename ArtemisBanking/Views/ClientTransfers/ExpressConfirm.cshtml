@@ -1,0 +1,18 @@
+@{
+    ViewData["Title"] = "Confirmar transferencia express";
+}
+<h3>Confirmar transferencia express</h3>
+<div class="alert alert-secondary">
+    <p>Cuenta origen: <strong>@ViewBag.From</strong></p>
+    <p>Cuenta destino: <strong>@ViewBag.To</strong> (@ViewBag.ToOwner)</p>
+    <p>Monto: <strong>RD$ @(((decimal)ViewBag.Amount).ToString("N2"))</strong></p>
+    <small class="text-muted">Al confirmar se enviarán correos de notificación al emisor y al receptor.</small>
+</div>
+<form asp-action="ExpressConfirmPost" method="post">
+    <input type="hidden" name="confirmation" value="@ViewBag.Confirmation" />
+    <input type="hidden" name="from" value="@ViewBag.From" />
+    <input type="hidden" name="to" value="@ViewBag.To" />
+    <input type="hidden" name="amount" value="@ViewBag.Amount" />
+    <button class="btn btn-success" type="submit" name="decision" value="confirm">Confirmar</button>
+    <button class="btn btn-outline-secondary" type="submit" name="decision" value="cancel">Cancelar</button>
+</form>

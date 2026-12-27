@@ -1,0 +1,83 @@
+@using ArtemisBanking.Core.Application.Dtos
+@using ArtemisBanking.Core.Application.Dtos.Common
+@model PagedResultDto<UserResponseDto>
+@{
+    ViewData["Title"] = "Gestión de usuarios";
+    var roleFilter = Context.Request.Query["role"].ToString();
+    var page = Context.Request.Query["page"].ToString();
+    var size = Context.Request.Query["size"].ToString();
+}
+<h3>Gestión de usuarios</h3>
+<form method="get" class="row g-2 align-items-end mb-3">
+    <div class="col-auto">
+        <label class="form-label">Rol</label>
+        <select class="form-select" name="role" value="@roleFilter">
+            <option value="">Todos</option>
+            @if (roleFilter == "Admin") { <option value="Admin" selected>Admin</option> } else { <option value="Admin">Admin</option> }
+            @if (roleFilter == "Teller") { <option value="Teller" selected>Teller</option> } else { <option value="Teller">Teller</option> }
+            @if (roleFilter == "Client") { <option value="Client" selected>Client</option> } else { <option value="Client">Client</option> }
+        </select>
+    </div>
+    <div class="col-auto">
+        <label class="form-label">Tamaño</label>
+        <input class="form-control" name="size" type="number" min="5" max="100" value="@Model.Size" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Filtrar</button>
+    </div>
+    <div class="col-auto ms-auto">
+        <a class="btn btn-success" asp-action="Create">Crear usuario</a>
+    </div>
+</form>
+@if (Model is null || !Model.Items.Any())
+{
+    <div class="alert alert-info">No hay usuarios.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Usuario</th>
+                    <th>Nombre</th>
+                    <th>Cédula</th>
+                    <th>Correo</th>
+                    <th>Roles</th>
+                    <th>Estado</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var u in Model.Items)
+            {
+                <tr>
+                    <td>@u.UserName</td>
+                    <td>@u.FirstName @u.LastName</td>
+                    <td>@u.Cedula</td>
+                    <td>@u.Email</td>
+                    <td>@string.Join(", ", u.Roles ?? Array.Empty<string>())</td>
+                    <td>
+                        @if (u.Active){<span class="badge text-bg-success">Activo</span>} else {<span class="badge text-bg-secondary">Inactivo</span>}
+                    </td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@u.Id">Editar</a>
+                        <a class="btn btn-sm btn-outline-warning" asp-action="Toggle" asp-route-id="@u.Id">Activar/Inactivar</a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    <nav>
+        <ul class="pagination">
+            @{ var totalPages = Math.Max(1, (int)Math.Ceiling((double)Model.Total / Model.Size)); }
+            @for (var p = 1; p <= totalPages; p++)
+            {
+                <li class="page-item @(p==(string.IsNullOrEmpty(page)?1:int.Parse(page))?"active":"")">
+                    <a class="page-link" asp-action="Index" asp-route-page="@p" asp-route-size="@Model.Size" asp-route-role="@roleFilter">@p</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}

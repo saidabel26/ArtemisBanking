@@ -1,0 +1,17 @@
+@{
+    ViewData["Title"] = "Confirmar pago a préstamo";
+}
+<h3>Confirmar pago a préstamo</h3>
+<div class="alert alert-secondary">
+    <p>Cuenta origen: <strong>@ViewBag.FromAccount</strong> (@ViewBag.Owner)</p>
+    <p>Préstamo: <strong>@ViewBag.LoanNumber</strong></p>
+    <p>Monto: <strong>RD$ @(((decimal)ViewBag.Amount).ToString("N2"))</strong></p>
+</div>
+<form asp-action="PayLoanConfirmPost" method="post">
+    <input type="hidden" name="confirmation" value="@ViewBag.Confirmation" />
+    <input type="hidden" name="fromAccount" value="@ViewBag.FromAccount" />
+    <input type="hidden" name="loanNumber" value="@ViewBag.LoanNumber" />
+    <input type="hidden" name="amount" value="@ViewBag.Amount" />
+    <button class="btn btn-success" type="submit" name="decision" value="confirm">Confirmar</button>
+    <button class="btn btn-outline-secondary" type="submit" name="decision" value="cancel">Cancelar</button>
+</form>

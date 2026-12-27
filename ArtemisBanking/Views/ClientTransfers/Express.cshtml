@@ -1,0 +1,10 @@
+@model ArtemisBanking.Core.Application.ViewModels.Client.Transfers.ExpressTransferViewModel
+@{ ViewData["Title"] = "Transferencia Express"; }
+<h3>Transferencia express</h3>
+<div class="text-danger" asp-validation-summary="All"></div>
+<form asp-action="Express" method="post" class="row g-3">
+    <div class="col-md-4"><label asp-for="From" class="form-label">Cuenta origen</label><select class="form-select" asp-for="From" asp-items="ViewBag.Accounts"><option value="">Selecciona</option></select></div>
+    <div class="col-md-4"><label asp-for="To" class="form-label">Cuenta destino (Express)</label><input class="form-control" asp-for="To" /></div>
+    <div class="col-md-4"><label asp-for="Amount" class="form-label">Monto</label><input type="number" step="0.01" min="0.01" class="form-control" asp-for="Amount" /></div>
+    <div class="col-12"><button class="btn btn-primary" type="submit">Transferir</button> <a class="btn btn-secondary" asp-controller="ClientHome" asp-action="Index">Volver</a></div>
+</form>

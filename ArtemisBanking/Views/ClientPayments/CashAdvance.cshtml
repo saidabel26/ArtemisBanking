@@ -1,0 +1,11 @@
+@model ArtemisBanking.Core.Application.ViewModels.Client.Payments.CashAdvanceViewModel
+@{ ViewData["Title"] = "Avance de efectivo"; }
+<h3>Avance de efectivo</h3>
+<div class="text-danger" asp-validation-summary="All"></div>
+<form asp-action="CashAdvance" method="post" class="row g-3">
+    <div class="col-md-3"><label asp-for="CardNumber" class="form-label">Tarjeta (número)</label><select class="form-select" asp-for="CardNumber" asp-items="ViewBag.Cards"><option value="">Selecciona</option></select></div>
+    <div class="col-md-3"><label asp-for="Cvc" class="form-label">CVC</label><input type="password" maxlength="3" autocomplete="off" class="form-control" asp-for="Cvc" /></div>
+    <div class="col-md-3"><label asp-for="Amount" class="form-label">Monto a acreditar</label><input type="number" step="0.01" min="0.01" class="form-control" asp-for="Amount" /></div>
+    <div class="col-md-3"><label asp-for="ToAccount" class="form-label">Cuenta destino</label><select class="form-select" asp-for="ToAccount" asp-items="ViewBag.Accounts"><option value="">Selecciona</option></select></div>
+    <div class="col-12"><button class="btn btn-primary" type="submit">Aplicar avance</button> <a class="btn btn-secondary" asp-controller="ClientHome" asp-action="Index">Volver</a></div>
+</form>

@@ -1,0 +1,16 @@
+@{
+    ViewData["Title"] = "Cambiar estado";
+    var active = (bool)ViewBag.Active;
+    var userName = (string)ViewBag.UserName;
+    var userId = (string)ViewBag.UserId;
+}
+<h3>Cambiar estado de usuario</h3>
+<div class="alert alert-warning">
+    <p>¿Desea @(active ? "inactivar" : "activar") el usuario <strong>@userName</strong>?</p>
+</div>
+<form asp-action="Toggle" method="post">
+    <input type="hidden" name="id" value="@userId" />
+    <input type="hidden" name="active" value="@(!active)" />
+    <button type="submit" class="btn btn-danger">Sí, confirmar</button>
+    <a class="btn btn-secondary" asp-action="Index">Cancelar</a>
+</form>

@@ -1,0 +1,13 @@
+{
+  "name": "artemis-local-assets",
+  "private": true,
+  "scripts": {
+    "assets": "node assets.cjs"
+  },
+  "dependencies": {
+    "bootstrap": "~5.3.3",
+    "jquery": "3.7.1",
+    "jquery-validation": "^1.21.0",
+    "jquery-validation-unobtrusive": "4.0.0"
+  }
+}

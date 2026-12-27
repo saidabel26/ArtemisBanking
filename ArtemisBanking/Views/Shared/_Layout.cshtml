@@ -1,0 +1,92 @@
+@using Microsoft.AspNetCore.Identity
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    var message = TempData["Message"] as string;
+    var error = TempData["Error"] as string;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ArtemisBanking</title>
+    <link href="~/vendor/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-xl navbar-dark bg-dark">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">ArtemisBanking</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item"><a class="nav-link" asp-controller="AdminDashboard" asp-action="Index">Inicio</a></li>
+                                <li class="nav-item"><a class="nav-link" asp-controller="AdminUsers" asp-action="Index">Usuarios</a></li>
+                                <li class="nav-item"><a class="nav-link" asp-controller="AdminLoans" asp-action="Index">Préstamos</a></li>
+                                <li class="nav-item"><a class="nav-link" asp-controller="AdminCreditCards" asp-action="Index">Tarjetas</a></li>
+                                <li class="nav-item"><a class="nav-link" asp-controller="AdminSavingsAccounts" asp-action="Index">Cuentas</a></li>
+                            }
+                            else if (User.IsInRole("Teller"))
+                            {
+                                <li class="nav-item"><a class="nav-link" asp-controller="TellerOperations" asp-action="Index">Inicio</a></li>
+                                <li class="nav-item"><a class="nav-link" asp-controller="TellerOperations" asp-action="Deposit">Depósito</a></li>
+                                <li class="nav-item"><a class="nav-link" asp-controller="TellerOperations" asp-action="Withdraw">Retiro</a></li>
+                                <li class="nav-item"><a class="nav-link" asp-controller="TellerOperations" asp-action="PayCreditCard">Pago de tarjeta</a></li>
+                                <li class="nav-item"><a class="nav-link" asp-controller="TellerOperations" asp-action="PayLoan">Pago de préstamo</a></li>
+                                <li class="nav-item"><a class="nav-link" asp-controller="TellerOperations" asp-action="Transfer">Transferir a terceros</a></li>
+                            }
+                            else if (User.IsInRole("Client"))
+                            {
+                                <li class="nav-item"><a class="nav-link" asp-controller="ClientHome" asp-action="Index">Inicio</a></li>
+                                <li class="nav-item"><a class="nav-link" asp-controller="ClientTransfers" asp-action="Internal">Transf. interna</a></li>
+                                <li class="nav-item"><a class="nav-link" asp-controller="ClientTransfers" asp-action="Express">Transf. exprés</a></li>
+                                <li class="nav-item"><a class="nav-link" asp-controller="ClientTransfers" asp-action="Beneficiaries">Beneficiarios</a></li>
+                                <li class="nav-item"><a class="nav-link" asp-controller="ClientPayments" asp-action="CreditCard">Pago de tarjeta</a></li>
+                                <li class="nav-item"><a class="nav-link" asp-controller="ClientPayments" asp-action="Loan">Pago de préstamo</a></li>
+                                <li class="nav-item"><a class="nav-link" asp-controller="ClientPayments" asp-action="CashAdvance">Avance de efectivo</a></li>
+                            }
+                        }
+                    </ul>
+                    <ul class="navbar-nav">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item"><span class="navbar-text me-3">@User.Identity.Name</span></li>
+                            <li class="nav-item">
+                                <form asp-controller="Account" asp-action="Logout" method="post">
+                                    <button type="submit" class="btn btn-outline-light btn-sm">Cerrar sesión</button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Login">Iniciar sesión</a></li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        @if (!string.IsNullOrWhiteSpace(message))
+        {
+            <div class="container mt-2"><div class="alert alert-success">@message</div></div>
+        }
+        @if (!string.IsNullOrWhiteSpace(error))
+        {
+            <div class="container mt-2"><div class="alert alert-danger">@error</div></div>
+        }
+    </header>
+    <main role="main" class="container mt-3">
+        @RenderBody()
+    </main>
+
+    <script src="~/vendor/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

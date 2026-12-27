@@ -1,0 +1,8 @@
+@{ ViewData["Title"] = "Panel del cajero"; }
+<h2 class="mb-4">Panel del cajero</h2>
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-lg-3"><div class="card text-bg-light"><div class="card-body"><h6 class="card-title">Transacciones de hoy</h6><div class="display-6">@((int?)ViewBag.TransaccionesHoy ?? 0)</div></div></div></div>
+  <div class="col-sm-6 col-lg-3"><div class="card text-bg-light"><div class="card-body"><h6 class="card-title">Pagos de hoy</h6><div class="display-6">@((int?)ViewBag.PagosHoy ?? 0)</div></div></div></div>
+  <div class="col-sm-6 col-lg-3"><div class="card text-bg-light"><div class="card-body"><h6 class="card-title">Depósitos de hoy</h6><div class="display-6">@((int?)ViewBag.DepositosHoy ?? 0)</div></div></div></div>
+  <div class="col-sm-6 col-lg-3"><div class="card text-bg-light"><div class="card-body"><h6 class="card-title">Retiros de hoy</h6><div class="display-6">@((int?)ViewBag.RetirosHoy ?? 0)</div></div></div></div>
+</div>

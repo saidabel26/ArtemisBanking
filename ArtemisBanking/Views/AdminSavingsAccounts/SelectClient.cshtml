@@ -1,0 +1,46 @@
+@using ArtemisBanking.Core.Application.Dtos
+@using ArtemisBanking.Core.Application.Dtos.Common
+@model PagedResultDto<UserResponseDto>
+@{ ViewData["Title"] = "Seleccionar cliente"; }
+<h3>Seleccionar cliente para cuenta de ahorro secundaria</h3>
+
+<div class="alert alert-info mb-3">
+    <strong>Deuda promedio del sistema:</strong> RD$ @(ViewBag.AverageDebt?.ToString("N2") ?? "0.00")
+</div>
+
+<form method="get" asp-action="SelectClient">
+    <div class="input-group mb-3">
+        <input type="text" name="cedula" value="@ViewBag.Cedula" class="form-control" placeholder="Buscar por cédula" />
+        <button class="btn btn-outline-primary" type="submit">Buscar</button>
+        <a class="btn btn-outline-secondary" asp-action="SelectClient">Limpiar</a>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Cédula</th>
+            <th>Nombre</th>
+            <th>Correo</th>
+            <th>Deuda Total</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var u in Model.Items)
+    {
+        <tr>
+            <td>@u.Cedula</td>
+            <td>@u.FirstName @u.LastName</td>
+            <td>@u.Email</td>
+            <td>RD$ @u.TotalDebt.ToString("N2")</td>
+            <td>
+                <form asp-action="AssignFromClient" method="post">
+                    <input type="hidden" name="clientId" value="@u.Id" />
+                    <button class="btn btn-sm btn-primary" type="submit">Elegir</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

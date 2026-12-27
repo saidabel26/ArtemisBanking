@@ -1,0 +1,55 @@
+@using ArtemisBanking.Core.Application.ViewModels.Client
+@model ClientHomeViewModel
+@{ ViewData["Title"] = "Home Cliente"; }
+<h2>Bienvenido</h2>
+@if (!Model.Accounts.Any() && !Model.Cards.Any() && !Model.Loans.Any())
+{ <div class="alert alert-info">No se encontraron productos asociados.</div> }
+<div class="row">
+    <div class="col-md-6">
+        <h4>Cuentas de ahorro</h4>
+        @if (!Model.Accounts.Any()) { <p class="text-muted">Sin cuentas.</p> }
+        else {
+            <ul class="list-group mb-3">
+            @foreach (var a in Model.Accounts) {
+                <li class="list-group-item d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                    <div><strong>@a.Number</strong><div class="small">@a.Status @(a.Principal?"(Principal)":"")</div></div>
+                    <span>RD$ @a.Balance.ToString("N2")</span>
+                <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-type="account" asp-route-number="@a.Number">Ver detalles</a>
+                </li>
+            }
+            </ul>
+        }
+    </div>
+    <div class="col-md-6">
+        <h4>Tarjetas de crédito</h4>
+        @if (!Model.Cards.Any()) { <p class="text-muted">Sin tarjetas.</p> }
+        else {
+            <ul class="list-group mb-3">
+            @foreach (var c in Model.Cards) {
+                <li class="list-group-item d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                    <div><strong>•••• @c.Number.Substring(c.Number.Length - 4)</strong><div class="small">@c.Status · Vence @c.Expiration</div></div>
+                    <span>Deuda: RD$ @c.Debt.ToString("N2") / Límite: RD$ @c.Limit.ToString("N2")</span>
+                <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-type="card" asp-route-number="@c.Number">Ver detalles</a>
+                </li>
+            }
+            </ul>
+        }
+    </div>
+</div>
+<div class="row">
+    <div class="col-12">
+        <h4>Préstamos</h4>
+        @if (!Model.Loans.Any()) { <p class="text-muted">Sin préstamos.</p> }
+        else {
+            <ul class="list-group mb-3">
+            @foreach (var l in Model.Loans) {
+                <li class="list-group-item d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                    <div><strong>@l.Number</strong><div class="small">@l.Status - @l.AnnualInterest % - @l.TermMonths meses</div></div>
+                    <span>Capital: RD$ @l.Capital.ToString("N2")</span>
+                <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-type="loan" asp-route-number="@l.Number">Ver detalles</a>
+                </li>
+            }
+            </ul>
+        }
+    </div>
+</div>

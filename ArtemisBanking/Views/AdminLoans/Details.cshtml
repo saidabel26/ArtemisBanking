@@ -1,0 +1,49 @@
+@using ArtemisBanking.Core.Application.Dtos
+@model LoanResponseDto
+@{
+    ViewData["Title"] = "Detalle de préstamo";
+}
+@if (Model is null)
+{
+    <div class="alert alert-warning">Préstamo no encontrado.</div>
+}
+else
+{
+    <h3>Préstamo @Model.Number</h3>
+    <div class="row mb-3">
+        <div class="col">Cliente: @Model.ClientId</div>
+        <div class="col">Capital: RD$ @Model.Capital.ToString("N2")</div>
+        <div class="col">Interés anual: @Model.AnnualInterest %</div>
+        <div class="col">Plazo: @Model.TermMonths meses</div>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-sm table-striped">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Fecha programada</th>
+                    <th>Monto cuota</th>
+                    <th>Pagada</th>
+                    <th>Atrasada</th>
+                    <th>Pagado acum.</th>
+                    <th>Fecha pago</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var i in Model.Installments)
+            {
+                <tr>
+                    <td>@i.Number</td>
+                    <td>@i.ScheduledDate.ToString("yyyy-MM-dd")</td>
+                    <td>RD$ @i.AmountDue.ToString("N2")</td>
+                    <td>@(i.Paid?"Sí":"No")</td>
+                    <td>@(i.Late?"Sí":"No")</td>
+                    <td>RD$ @i.PaidAccumulated.ToString("N2")</td>
+                    <td>@(i.PaidDate?.ToString("yyyy-MM-dd") ?? "-")</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    <a class="btn btn-secondary" asp-action="Index">Volver</a>
+}

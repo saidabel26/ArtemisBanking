@@ -1,0 +1,13 @@
+@model IEnumerable<ArtemisBanking.Core.Domain.Entities.Beneficiary>
+@{ ViewData["Title"] = "Beneficiarios"; }
+<h3>Beneficiarios</h3>
+<a class="btn btn-sm btn-success" asp-action="NewBeneficiary">Nuevo beneficiario</a>
+@if (Model.Any()) { <a asp-action="TransferToBeneficiary" class="btn btn-sm btn-primary">Transferir a beneficiario</a> }
+@if (!Model.Any()) { <div class="alert alert-info mt-2">No hay beneficiarios.</div> }
+else {
+<table class="table table-sm table-striped mt-3"><thead><tr><th>Cuenta</th><th>Nombre</th><th></th></tr></thead><tbody>
+@foreach (var b in Model) {
+    <tr><td>@b.AccountNumberDestino</td><td>@b.NombreBeneficiarioCache @b.ApellidoBeneficiarioCache</td><td class="text-end"><a class="btn btn-sm btn-outline-danger" asp-action="RemoveBeneficiary" asp-route-accountNumber="@b.AccountNumberDestino">Eliminar</a></td></tr>
+}
+</tbody></table>
+}

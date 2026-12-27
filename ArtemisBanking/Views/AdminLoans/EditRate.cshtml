@@ -1,0 +1,18 @@
+@model ArtemisBanking.Core.Application.ViewModels.Admin.Loans.LoanEditRateViewModel
+@{
+    ViewData["Title"] = "Editar tasa";
+}
+<h3>Editar tasa del préstamo @Model.Number</h3>
+<form asp-action="EditRate" method="post" class="row g-3">
+    <input type="hidden" asp-for="Number" />
+    <div class="col-md-4">
+        <label class="form-label">Nueva tasa anual (%)</label>
+        <input asp-for="NewAnnualRate" class="form-control" />
+        <span asp-validation-for="NewAnnualRate" class="text-danger"></span>
+    </div>
+    <div class="col-12">
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <a class="btn btn-secondary" asp-action="Index">Volver</a>
+    </div>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

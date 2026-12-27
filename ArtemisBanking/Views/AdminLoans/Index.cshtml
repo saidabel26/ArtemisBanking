@@ -1,0 +1,97 @@
+@inject ArtemisBanking.Core.Application.Interfaces.IIdentityService IdentityDirectory
+@using ArtemisBanking.Core.Application.Dtos
+@model IEnumerable<LoanResponseDto>
+@{
+    ViewData["Title"] = "Gestión de préstamos";
+    var page = (int)ViewBag.Page;
+    var size = (int)ViewBag.Size;
+    var total = (int)ViewBag.Total;
+    string? estado = ViewBag.Estado as string;
+    string? cedula = ViewBag.Cedula as string;
+}
+<h3>Gestión de préstamos</h3>
+<form method="get" class="row g-2 align-items-end mb-3">
+    <div class="col-auto">
+        <label class="form-label">Estado</label>
+        <select class="form-select" name="estado">
+            <option value="">Todos</option>
+            @if (estado == "Activo") { <option value="Activo" selected>Activo</option> } else { <option value="Activo">Activo</option> }
+            @if (estado == "Completado") { <option value="Completado" selected>Completado</option> } else { <option value="Completado">Completado</option> }
+        </select>
+    </div>
+    <div class="col-auto">
+        <label class="form-label">Cédula</label>
+        <input class="form-control" name="cedula" value="@cedula" />
+    </div>
+    <div class="col-auto">
+        <label class="form-label">Tamaño</label>
+        <input class="form-control" name="size" type="number" min="5" max="100" value="@size" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Filtrar</button>
+    </div>
+    <div class="col-auto ms-auto">
+        <a class="btn btn-success" asp-action="AssignStep1">Asignar préstamo</a>
+    </div>
+</form>
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No hay préstamos.</div>
+}
+else
+{
+    var names = await IdentityDirectory.GetNamesAsync(Model.Select(x => x.ClientId));
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Número</th>
+                    <th>Cliente</th>
+                    <th>Monto capital</th>
+                    <th>Cuotas</th>
+                    <th>Pagadas</th>
+                    <th>Pendiente</th>
+                    <th>Interés</th>
+                    <th>Plazo</th>
+                    <th>Estado pago</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var l in Model)
+            {
+                var cuotasTotal = l.Installments.Count();
+                var pagadas = l.Installments.Count(i => i.Paid);
+                var pendiente = l.Installments.Where(i => !i.Paid).Sum(i => i.AmountDue - i.PaidAccumulated);
+                var estadoPago = l.Installments.Any(i => !i.Paid && i.Late) ? "en mora" : "al día";
+                <tr>
+                    <td>@l.Number</td>
+                    <td>@names.GetValueOrDefault(l.ClientId, "Cliente sin identificar")</td>
+                    <td>RD$ @l.Capital.ToString("N2")</td>
+                    <td>@cuotasTotal</td>
+                    <td>@pagadas</td>
+                    <td>RD$ @pendiente.ToString("N2")</td>
+                    <td>@l.AnnualInterest %</td>
+                    <td>@l.TermMonths meses</td>
+                    <td>@estadoPago</td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-number="@l.Number">Ver detalles</a>
+                        @if (l.Status == "Activo") { <a class="btn btn-sm btn-outline-warning" asp-action="EditRate" asp-route-number="@l.Number">Editar tasa</a> }
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    <nav>
+        <ul class="pagination">
+            @{ var totalPages = Math.Max(1, (int)Math.Ceiling((double)total / size)); }
+            @for (var p = 1; p <= totalPages; p++)
+            {
+                <li class="page-item @(p==page?"active":"")">
+                    <a class="page-link" asp-action="Index" asp-route-page="@p" asp-route-size="@size" asp-route-estado="@estado" asp-route-cedula="@cedula">@p</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}

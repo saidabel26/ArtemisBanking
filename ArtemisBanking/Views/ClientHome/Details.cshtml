@@ -1,0 +1,17 @@
+@model ArtemisBanking.Core.Application.Features.Client.ProductDetails
+@{ ViewData["Title"] = Model.Title; }
+<h2 class="h4">@Model.Title</h2>
+@if (!Model.Rows.Any()) { <p class="alert alert-info">No hay movimientos registrados.</p> }
+<ul class="list-group list-group-flush mb-3">
+@foreach (var row in Model.Rows)
+{
+    <li class="list-group-item px-0">
+        <div class="row align-items-center g-2">
+            <div class="col-md-3">@row.Date.ToString("dd/MM/yyyy HH:mm")</div>
+            <div class="col-md-6 text-break">@row.Description<br/><small class="text-secondary">@row.Status</small></div>
+            <strong class="col-md-3 text-md-end">RD$ @row.Amount.ToString("N2")</strong>
+        </div>
+    </li>
+}
+</ul>
+<a asp-action="Index" class="btn btn-outline-secondary">Volver a mis productos</a>

@@ -1,0 +1,9 @@
+@model ArtemisBanking.Core.Application.ViewModels.Teller.PayLoanViewModel
+@{ ViewData["Title"] = "Pago a Préstamo"; }
+<h3>Pagar préstamo desde cuenta</h3>
+<form asp-action="PayLoan" method="post" class="row g-3">
+    <div class="col-md-4"><label class="form-label">Cuenta origen</label><input class="form-control" asp-for="FromAccount" /></div>
+    <div class="col-md-4"><label class="form-label">Préstamo (número)</label><input class="form-control" asp-for="LoanNumber" /></div>
+    <div class="col-md-4"><label class="form-label">Monto</label><input class="form-control" asp-for="Amount" /></div>
+    <div class="col-12"><button class="btn btn-primary" type="submit">Aplicar</button> <a class="btn btn-secondary" asp-action="Index">Volver</a></div>
+</form>

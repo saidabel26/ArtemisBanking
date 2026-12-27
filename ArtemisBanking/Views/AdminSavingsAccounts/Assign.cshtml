@@ -1,0 +1,33 @@
+@model ArtemisBanking.Core.Application.ViewModels.Admin.SavingsAccounts.SavingsAccountAssignViewModel
+@{ ViewData["Title"] = "Asignar cuenta de ahorro secundaria"; }
+<h3>Asignar cuenta de ahorro secundaria</h3>
+@if (Model.Step == 1)
+{
+    <div class="mb-2">
+        <a asp-action="SelectClient" class="btn btn-outline-primary btn-sm">Buscar cliente</a>
+    </div>
+    <form asp-action="AssignStep2" method="post" class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">Usuario (Id)</label>
+            <input class="form-control" asp-for="UserId" />
+        </div>
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary">Siguiente</button>
+            <a class="btn btn-secondary" asp-action="Index">Volver</a>
+        </div>
+    </form>
+}
+else if (Model.Step == 2)
+{
+    <div class="alert alert-info">
+        El balance inicial será 0. La cuenta se creará como secundaria.
+    </div>
+    <form asp-action="AssignFinalize" method="post" class="row g-3">
+        <input type="hidden" asp-for="UserId" />
+        <div class="col-12">
+            <p><strong>Usuario seleccionado:</strong> @Model.UserId</p>
+            <button type="submit" class="btn btn-success">Crear cuenta</button>
+            <a class="btn btn-secondary" asp-action="Assign">Volver</a>
+        </div>
+    </form>
+}

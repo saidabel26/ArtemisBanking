@@ -1,0 +1,13 @@
+@model ArtemisBanking.Controllers.AdminDashboardViewModel
+@{ ViewData["Title"] = "Dashboard Admin"; }
+<h2>Dashboard Administrador</h2>
+<div class="row row-cols-1 row-cols-md-3 g-3 mt-2">
+    <div class="col"><div class="card text-bg-light"><div class="card-body"><h6 class="card-title">Transacciones (total)</h6><div class="display-6">@Model.TotalTransacciones</div></div></div></div>
+    <div class="col"><div class="card text-bg-light"><div class="card-body"><h6 class="card-title">Transacciones (hoy)</h6><div class="display-6">@Model.TransaccionesHoy</div></div></div></div>
+    <div class="col"><div class="card text-bg-light"><div class="card-body"><h6 class="card-title">Pagos hoy</h6><div class="display-6">@Model.PagosHoy</div></div></div></div>
+    <div class="col"><div class="card text-bg-light"><div class="card-body"><h6 class="card-title">Pagos (histórico)</h6><div class="display-6">@Model.PagosTotal</div></div></div></div>
+    <div class="col"><div class="card text-bg-light"><div class="card-body"><h6 class="card-title">Clientes activos</h6><div class="display-6">@Model.ClientesActivos</div></div></div></div>
+    <div class="col"><div class="card text-bg-light"><div class="card-body"><h6 class="card-title">Clientes inactivos</h6><div class="display-6">@Model.ClientesInactivos</div></div></div></div>
+    <div class="col"><div class="card text-bg-light"><div class="card-body"><h6 class="card-title">Productos financieros</h6><div class="display-6">@Model.TotalProductos</div><div class="small text-muted">Cuentas: @Model.CuentasActivas · Préstamos: @Model.PrestamosVigentes · Tarjetas: @Model.TarjetasActivas</div></div></div></div>
+    <div class="col"><div class="card text-bg-light"><div class="card-body"><h6 class="card-title">Deuda promedio por cliente</h6><div class="display-6">RD$ @Model.DeudaPromedio.ToString("N2")</div></div></div></div>
+</div>

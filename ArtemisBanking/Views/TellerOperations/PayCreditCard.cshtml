@@ -1,0 +1,9 @@
+@model ArtemisBanking.Core.Application.ViewModels.Teller.PayCreditCardViewModel
+@{ ViewData["Title"] = "Pago a Tarjeta de Crédito"; }
+<h3>Pagar tarjeta desde cuenta</h3>
+<form asp-action="PayCreditCard" method="post" class="row g-3">
+    <div class="col-md-4"><label class="form-label">Cuenta origen</label><input class="form-control" asp-for="FromAccount" /></div>
+    <div class="col-md-4"><label class="form-label">Tarjeta (número)</label><input class="form-control" asp-for="CardNumber" /></div>
+    <div class="col-md-4"><label class="form-label">Monto</label><input class="form-control" asp-for="Amount" /></div>
+    <div class="col-12"><button class="btn btn-primary" type="submit">Aplicar</button> <a class="btn btn-secondary" asp-action="Index">Volver</a></div>
+</form>

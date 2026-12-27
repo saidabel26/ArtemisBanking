@@ -1,0 +1,17 @@
+@{
+    ViewData["Title"] = "Confirmar transferencia a beneficiario";
+}
+<h3>Confirmar transferencia a beneficiario</h3>
+<div class="alert alert-secondary">
+    <p>Cuenta origen: <strong>@ViewBag.From</strong></p>
+    <p>Cuenta destino (beneficiario): <strong>@ViewBag.To</strong> (@ViewBag.ToOwner)</p>
+    <p>Monto: <strong>RD$ @(((decimal)ViewBag.Amount).ToString("N2"))</strong></p>
+</div>
+<form asp-action="TransferToBeneficiaryConfirmPost" method="post">
+    <input type="hidden" name="confirmation" value="@ViewBag.Confirmation" />
+    <input type="hidden" name="from" value="@ViewBag.From" />
+    <input type="hidden" name="beneficiary" value="@ViewBag.To" />
+    <input type="hidden" name="amount" value="@ViewBag.Amount" />
+    <button class="btn btn-success" type="submit" name="decision" value="confirm">Confirmar</button>
+    <button class="btn btn-outline-secondary" type="submit" name="decision" value="cancel">Cancelar</button>
+</form>

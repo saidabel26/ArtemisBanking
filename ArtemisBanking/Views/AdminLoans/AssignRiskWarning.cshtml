@@ -1,0 +1,24 @@
+@model ArtemisBanking.Core.Application.ViewModels.Admin.Loans.LoanAssignViewModel
+@{ ViewData["Title"] = "Advertencia de alto riesgo"; }
+<h3>Advertencia de alto riesgo</h3>
+<div class="alert alert-danger">
+    @ViewBag.Warning
+</div>
+<div class="card mb-3">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Cliente (Id)</dt><dd class="col-sm-9">@Model.ClientId</dd>
+            <dt class="col-sm-3">Capital</dt><dd class="col-sm-9">RD$ @Model.Capital.ToString("N2")</dd>
+            <dt class="col-sm-3">Tasa anual</dt><dd class="col-sm-9">@Model.AnnualInterest.ToString("N2") %</dd>
+            <dt class="col-sm-3">Plazo</dt><dd class="col-sm-9">@Model.TermMonths meses</dd>
+        </dl>
+        <form asp-action="ConfirmHighRisk" method="post">
+            <input type="hidden" asp-for="ClientId" />
+            <input type="hidden" asp-for="Capital" />
+            <input type="hidden" asp-for="AnnualInterest" />
+            <input type="hidden" asp-for="TermMonths" />
+            <button class="btn btn-danger" type="submit">Confirmar y asignar</button>
+            <a class="btn btn-secondary" asp-action="Index">Cancelar</a>
+        </form>
+    </div>
+</div>
